@@ -71,10 +71,12 @@ LearningPlaywright4x/
 │   └── workflows/
 │       └── playwright.yml       # Runs the Playwright test suite in GitHub Actions
 ├── tests/
-│   ├── 01_example.spec.ts       # Test runner: title assertion
-│   ├── 02_multiple_context.ts   # Plain Playwright: two isolated users
-│   ├── 03_normal_pw.ts          # Plain Playwright: browser lifecycle
-│   └── 04_tta-verify.spec.ts    # Test runner: navigate to sdet.live
+│   ├── 01_Playwright_Basic/     # Basic tests and navigation examples
+│   ├── 02_Test_Annotations/     # Test annotations and grouping examples
+│   ├── 03_Playwright_Codegen/   # Tests created with Playwright Codegen
+│   ├── 04_BCP_Browser_BrowserContext_Page/ # Browser, context, and page examples
+│   └── 05_Locator_Commands/     # Locator examples and application projects
+│       └── Project_Katalon_Make_Appointment.spec.ts # Katalon appointment form
 ├── playwright.config.ts         # Test runner configuration
 ├── package.json                 # Project dependencies
 └── package-lock.json            # Locked dependency versions
@@ -253,13 +255,20 @@ Run one test file, show the browser, open the interactive runner, or launch
 the HTML report:
 
 ```powershell
+npm.cmd test -- tests/05_Locator_Commands/Project_Katalon_Make_Appointment.spec.ts
+npm.cmd test -- tests/05_Locator_Commands/11_Project_VWO.spec.ts
 npx.cmd playwright test tests/01_example.spec.ts
 npx.cmd playwright test --headed
 npx.cmd playwright test --ui
 npx.cmd playwright show-report
 ```
 
-The test runner executes the two `.spec.ts` files. It does not execute the
+The Katalon appointment test reads the demo credentials from the login page,
+signs in, and verifies that the **Make Appointment** page is shown. Playwright
+`.spec.ts` tests must be run through Playwright Test, not directly with
+`ts-node` or VS Code's **Run Code** command.
+
+The test runner discovers `.spec.ts` files under `tests`. It does not execute
 standalone `.ts` examples.
 
 ## Continuous integration
